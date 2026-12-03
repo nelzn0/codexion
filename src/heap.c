@@ -6,7 +6,7 @@
 /*   By: nda-roch <nda-roch@student.42porto.com>    +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/11/27 11:58:30 by nda-roch          #+#    #+#             */
-/*   Updated: 2026/11/27 14:09:21 by nda-roch         ###   ########.fr       */
+/*   Updated: 2026/12/03 14:41:48 by nda-roch         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -47,8 +47,6 @@ void	swap(t_heap *heap, int pos1, int pos2)
 	heap->items[pos2] = temp;
 }
 
-compare(&heap->items[child1], &heap->items[child2], heap)
-
 void	push(t_heap *heap, t_entry *entry)
 {
 	int	i;
@@ -58,8 +56,8 @@ void	push(t_heap *heap, t_entry *entry)
 		heap->items[heap->size] = *entry;
 		heap->size += 1;
 		i = heap->size - 1;
-		while (i > 0
-			&& compare(&heap->items[i], &heap->items[(i - 1) / 2], heap) < 0)
+		while (i > 0 && compare(&heap->items[i], &heap->items[(i - 1) / 2],
+				heap) < 0)
 		{
 			swap(heap, i, (i - 1) / 2);
 			i = (i - 1) / 2;
@@ -70,17 +68,25 @@ void	push(t_heap *heap, t_entry *entry)
 t_entry	pop(t_heap *heap)
 {
 	t_entry	top_entry;
-	int i;
-	int child1;
-	int child2;
+	int		i;
+	int		candidate;
 
+	top_entry = extract_top(heap);
 	i = 0;
-	child1 = 2 * i + 1;
-	child2 = 2 * i + 2;
-
-	top_entry = heap->items[0];
-	heap->items[0] = heap->items[heap->size - 1];
-	heap->size -= 1;
-
+	while (get_child(i, 1) < heap->size || get_child(i, 2) < heap->size)
+	{
+		if (get_child(i, 2) < heap->size)
+			candidate = get_smaller_child(heap, get_child(i, 1), get_child(i,
+						2));
+		else
+			candidate = get_child(i, 1);
+		if (compare(&heap->items[i], &heap->items[candidate], heap) > 0)
+		{
+			swap(heap, i, candidate);
+			i = candidate;
+		}
+		else
+			break ;
+	}
 	return (top_entry);
 }
