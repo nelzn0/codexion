@@ -6,7 +6,7 @@
 /*   By: nda-roch <nda-roch@student.42porto.com>    +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/11/26 16:51:54 by nda-roch          #+#    #+#             */
-/*   Updated: 2026/12/03 14:37:54 by nda-roch         ###   ########.fr       */
+/*   Updated: 2026/12/03 15:42:48 by nda-roch         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -118,8 +118,13 @@ int								get_smaller_child(t_heap *heap, int child1,
 									int child2);
 t_entry							extract_top(t_heap *heap);
 
+/* init */
+int								init_coders(t_shared_state *state,
+									t_args *args);
+
 /* utils  */
 long long						long_atoi(const char *str);
 void							free_heap(t_heap *heap);
+long long						get_time(void);
 
 #endif
