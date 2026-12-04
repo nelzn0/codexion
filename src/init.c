@@ -6,7 +6,7 @@
 /*   By: nda-roch <nda-roch@student.42porto.com>    +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/12/03 14:54:07 by nda-roch          #+#    #+#             */
-/*   Updated: 2026/12/04 10:02:59 by nda-roch         ###   ########.fr       */
+/*   Updated: 2026/12/04 12:10:01 by nda-roch         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -14,7 +14,8 @@
 
 int	init_mutexes(t_shared_state *state)
 {
-	int	i;
+	int					i;
+	pthread_condattr_t	settings;
 
 	i = 0;
 	if (pthread_mutex_init(&state->log_mutex, NULL) != 0)
@@ -25,8 +26,15 @@ int	init_mutexes(t_shared_state *state)
 	{
 		if (pthread_mutex_init(&state->dongles[i].mutex, NULL) != 0)
 			return (1);
-		if (pthread_cond_init(&state->dongles[i].coders_waiting, NULL) != 0)
+		pthread_condattr_init(&settings);
+		pthread_condattr_setclock(&settings, CLOCK_MONOTONIC);
+		if (pthread_cond_init(&state->dongles[i].coders_waiting,
+				&settings) != 0)
+		{
+			pthread_condattr_destroy(&settings);
 			return (1);
+		}
+		pthread_condattr_destroy(&settings);
 		i++;
 	}
 	return (0);
