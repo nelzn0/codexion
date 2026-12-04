@@ -6,7 +6,7 @@
 /*   By: nda-roch <nda-roch@student.42porto.com>    +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/11/25 11:12:05 by nda-roch          #+#    #+#             */
-/*   Updated: 2026/12/03 15:49:15 by nda-roch         ###   ########.fr       */
+/*   Updated: 2026/12/04 10:46:16 by nda-roch         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -35,6 +35,12 @@ long long	long_atoi(const char *str)
 		str++;
 	}
 	return (n * sym);
+}
+
+void	free_heap(t_heap *heap)
+{
+	free(heap->items);
+	heap->items = NULL;
 }
 
 long long	get_time(void)

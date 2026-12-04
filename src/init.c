@@ -6,7 +6,7 @@
 /*   By: nda-roch <nda-roch@student.42porto.com>    +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/12/03 14:54:07 by nda-roch          #+#    #+#             */
-/*   Updated: 2026/12/03 17:10:37 by nda-roch         ###   ########.fr       */
+/*   Updated: 2026/12/04 10:02:59 by nda-roch         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -21,6 +21,14 @@ int	init_mutexes(t_shared_state *state)
 		return (1);
 	if (pthread_mutex_init(&state->state_mutex, NULL) != 0)
 		return (1);
+	while (i < state->n_coders)
+	{
+		if (pthread_mutex_init(&state->dongles[i].mutex, NULL) != 0)
+			return (1);
+		if (pthread_cond_init(&state->dongles[i].coders_waiting, NULL) != 0)
+			return (1);
+		i++;
+	}
 	return (0);
 }
 
