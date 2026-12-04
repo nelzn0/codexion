@@ -6,7 +6,7 @@
 /*   By: nda-roch <nda-roch@student.42porto.com>    +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/12/03 14:54:07 by nda-roch          #+#    #+#             */
-/*   Updated: 2026/12/04 12:10:01 by nda-roch         ###   ########.fr       */
+/*   Updated: 2026/12/04 14:25:46 by nda-roch         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -40,7 +40,7 @@ int	init_mutexes(t_shared_state *state)
 	return (0);
 }
 
-int	init_dongles(t_shared_state *state)
+int	init_dongles(t_shared_state *state, t_args *args)
 {
 	int	i;
 
@@ -53,6 +53,11 @@ int	init_dongles(t_shared_state *state)
 		state->dongles[i].id = i + 1;
 		state->dongles[i].is_held = 0;
 		state->dongles[i].time_to_free = 0;
+		state->dongles[i].dongle_cooldown = args->dongle_cooldown;
+		state->dongles[i].arrival_count = 0;
+		if (heap_init(&state->dongles[i].heap, state->n_coders,
+				args->scheduler) != 0)
+			return (1);
 		i++;
 	}
 	return (0);

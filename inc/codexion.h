@@ -6,7 +6,7 @@
 /*   By: nda-roch <nda-roch@student.42porto.com>    +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/11/26 16:51:54 by nda-roch          #+#    #+#             */
-/*   Updated: 2026/12/04 10:10:06 by nda-roch         ###   ########.fr       */
+/*   Updated: 2026/12/04 14:52:27 by nda-roch         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -25,6 +25,13 @@ typedef enum scheduler_ops
 	EDF
 }								t_scheduler;
 
+typedef struct s_args			t_args;
+typedef struct s_entry			t_entry;
+typedef struct s_heap			t_heap;
+typedef struct s_dongle			t_dongle;
+typedef struct s_coder			t_coder;
+typedef struct s_shared_state	t_shared_state;
+
 struct							s_args
 {
 	int							number_of_coders;
@@ -37,7 +44,19 @@ struct							s_args
 	t_scheduler					scheduler;
 };
 
-typedef struct s_args			t_args;
+struct							s_entry
+{
+	t_coder						*coder;
+	long long					arrival_n;
+};
+
+struct							s_heap
+{
+	int							capacity;
+	t_entry						*items;
+	int							size;
+	t_scheduler					scheduler_type;
+};
 
 struct							s_dongle
 {
@@ -46,9 +65,10 @@ struct							s_dongle
 	long long					time_to_free;
 	pthread_mutex_t				mutex;
 	pthread_cond_t				coders_waiting;
+	long long					dongle_cooldown;
+	long long					arrival_count;
+	t_heap						heap;
 };
-
-typedef struct s_dongle			t_dongle;
 
 struct							s_coder
 {
@@ -60,26 +80,6 @@ struct							s_coder
 	long long					time_to_burnout;
 };
 
-typedef struct s_coder			t_coder;
-
-struct							s_entry
-{
-	t_coder						*coder;
-	long long					arrival_n;
-};
-
-typedef struct s_entry			t_entry;
-
-struct							s_heap
-{
-	int							capacity;
-	t_entry						*items;
-	int							size;
-	t_scheduler					scheduler_type;
-};
-
-typedef struct s_heap			t_heap;
-
 struct							s_shared_state
 {
 	t_coder						*coders;
@@ -90,8 +90,14 @@ struct							s_shared_state
 	long long					start_time;
 	int							n_coders;
 };
-
-typedef struct s_shared_state	t_shared_state;
+/* dongle */
+void							take_dongle(t_dongle *dongle, t_coder *coder);
+void							release_dongle(t_dongle *dongle);
+int								dongle_ready(t_dongle *dongle, t_coder *coder);
+int								is_next_in_heap(t_dongle *dongle,
+									t_coder *coder);
+void							wait_for_dongle(t_dongle *dongle,
+									t_coder *coder);
 
 /* parser  */
 int								parser(int argc, char **argv, t_args *args);
@@ -120,7 +126,8 @@ t_entry							extract_top(t_heap *heap);
 
 /* init */
 int								init_mutexes(t_shared_state *state);
-int								init_dongles(t_shared_state *state);
+int								init_dongles(t_shared_state *state,
+									t_args *args);
 int								init_coders(t_shared_state *state,
 									t_args *args);
 
