@@ -6,7 +6,7 @@
 /*   By: nda-roch <nda-roch@student.42porto.com>    +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/11/26 16:51:54 by nda-roch          #+#    #+#             */
-/*   Updated: 2026/12/04 14:52:27 by nda-roch         ###   ########.fr       */
+/*   Updated: 2026/12/04 16:04:58 by nda-roch         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -62,6 +62,7 @@ struct							s_dongle
 {
 	int							id;
 	int							is_held;
+	int							is_sim_stop;
 	long long					time_to_free;
 	pthread_mutex_t				mutex;
 	pthread_cond_t				coders_waiting;
@@ -78,6 +79,7 @@ struct							s_coder
 	long long					last_compile_start;
 	int							compile_count;
 	long long					time_to_burnout;
+	t_shared_state				*state;
 };
 
 struct							s_shared_state
@@ -91,7 +93,7 @@ struct							s_shared_state
 	int							n_coders;
 };
 /* dongle */
-void							take_dongle(t_dongle *dongle, t_coder *coder);
+int								take_dongle(t_dongle *dongle, t_coder *coder);
 void							release_dongle(t_dongle *dongle);
 int								dongle_ready(t_dongle *dongle, t_coder *coder);
 int								is_next_in_heap(t_dongle *dongle,

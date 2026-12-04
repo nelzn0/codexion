@@ -6,13 +6,13 @@
 /*   By: nda-roch <nda-roch@student.42porto.com>    +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/12/04 11:31:31 by nda-roch          #+#    #+#             */
-/*   Updated: 2026/12/04 14:55:34 by nda-roch         ###   ########.fr       */
+/*   Updated: 2026/12/04 15:42:05 by nda-roch         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
 #include "inc/codexion.h"
 
-void	take_dongle(t_dongle *dongle, t_coder *coder)
+int	take_dongle(t_dongle *dongle, t_coder *coder)
 {
 	t_entry	entry;
 
@@ -21,13 +21,20 @@ void	take_dongle(t_dongle *dongle, t_coder *coder)
 	entry.coder = coder;
 	dongle->arrival_count += 1;
 	push(&dongle->heap, &entry);
-	while (!dongle_ready(dongle, coder))
+	while (!dongle_ready(dongle, coder) && !dongle->is_sim_stop)
 	{
 		wait_for_dongle(dongle, coder);
+	}
+	if (dongle->is_sim_stop)
+	{
+		pop(&dongle->heap);
+		pthread_mutex_unlock(&dongle->mutex);
+		return (1);
 	}
 	dongle->is_held = 1;
 	pop(&dongle->heap);
 	pthread_mutex_unlock(&dongle->mutex);
+	return (0);
 }
 
 void	release_dongle(t_dongle *dongle)
