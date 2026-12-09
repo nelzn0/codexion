@@ -6,7 +6,7 @@
 /*   By: nda-roch <nda-roch@student.42porto.com>    +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/11/25 11:12:05 by nda-roch          #+#    #+#             */
-/*   Updated: 2026/12/09 14:34:20 by nda-roch         ###   ########.fr       */
+/*   Updated: 2026/12/09 14:49:26 by nda-roch         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -53,7 +53,8 @@ long long	get_time(void)
 
 void	free_all(t_shared_state *state)
 {
-	int i;
+	int	i;
+
 	i = 0;
 	pthread_mutex_destroy(&state->log_mutex);
 	pthread_mutex_destroy(&state->state_mutex);

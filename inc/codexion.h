@@ -6,7 +6,7 @@
 /*   By: nda-roch <nda-roch@student.42porto.com>    +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/11/26 16:51:54 by nda-roch          #+#    #+#             */
-/*   Updated: 2026/12/09 14:28:39 by nda-roch         ###   ########.fr       */
+/*   Updated: 2026/12/09 15:57:29 by nda-roch         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -95,6 +95,7 @@ struct							s_shared_state
 	pthread_mutex_t				state_mutex;
 	long long					start_time;
 	int							n_coders;
+	int							number_of_compiles_required;
 };
 /* dongle */
 int								take_dongle(t_dongle *dongle, t_coder *coder);

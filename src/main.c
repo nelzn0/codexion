@@ -6,7 +6,7 @@
 /*   By: nda-roch <nda-roch@student.42porto.com>    +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/11/17 15:31:44 by nda-roch          #+#    #+#             */
-/*   Updated: 2026/12/09 14:34:59 by nda-roch         ###   ########.fr       */
+/*   Updated: 2026/12/09 16:02:06 by nda-roch         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -38,6 +38,7 @@ int	main(int argc, char **argv)
 		thread = malloc(sizeof(pthread_t) * state.n_coders);
 		if (thread == NULL)
 			return (1);
+		state.number_of_compiles_required = args.number_of_compiles_required;
 		state.sim_running = 1;
 		while (i < (args.number_of_coders))
 		{
