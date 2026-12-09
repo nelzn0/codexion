@@ -6,7 +6,7 @@
 /*   By: nda-roch <nda-roch@student.42porto.com>    +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/12/04 14:57:37 by nda-roch          #+#    #+#             */
-/*   Updated: 2026/12/09 11:49:37 by nda-roch         ###   ########.fr       */
+/*   Updated: 2026/12/09 13:55:45 by nda-roch         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -68,7 +68,7 @@ int	is_running(t_shared_state *state)
 	return (running);
 }
 
-void	*thread(void *arg)
+void	*start_thread(void *arg)
 {
 	t_coder	*coder;
 

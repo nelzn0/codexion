@@ -6,7 +6,7 @@
 /*   By: nda-roch <nda-roch@student.42porto.com>    +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/11/25 11:12:05 by nda-roch          #+#    #+#             */
-/*   Updated: 2026/12/04 11:28:57 by nda-roch         ###   ########.fr       */
+/*   Updated: 2026/12/09 14:34:20 by nda-roch         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -49,4 +49,21 @@ long long	get_time(void)
 
 	clock_gettime(CLOCK_MONOTONIC, &now);
 	return ((now.tv_sec * 1000) + (now.tv_nsec / 1000000));
+}
+
+void	free_all(t_shared_state *state)
+{
+	int i;
+	i = 0;
+	pthread_mutex_destroy(&state->log_mutex);
+	pthread_mutex_destroy(&state->state_mutex);
+	while (i < (state->n_coders))
+	{
+		pthread_mutex_destroy(&state->dongles[i].mutex);
+		pthread_cond_destroy(&state->dongles[i].coders_waiting);
+		free_heap(&state->dongles[i].heap);
+		i++;
+	}
+	free(state->dongles);
+	free(state->coders);
 }

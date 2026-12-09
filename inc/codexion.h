@@ -6,7 +6,7 @@
 /*   By: nda-roch <nda-roch@student.42porto.com>    +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/11/26 16:51:54 by nda-roch          #+#    #+#             */
-/*   Updated: 2026/12/09 10:35:33 by nda-roch         ###   ########.fr       */
+/*   Updated: 2026/12/09 14:28:39 by nda-roch         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -105,6 +105,13 @@ int								is_next_in_heap(t_dongle *dongle,
 void							wait_for_dongle(t_dongle *dongle,
 									t_coder *coder);
 
+/* coder */
+int								take(t_coder *coder);
+void							compile(t_coder *coder);
+void							debug_and_refactor(t_coder *coder);
+int								is_running(t_shared_state *state);
+void							*start_thread(void *arg);
+
 /* parser  */
 int								parser(int argc, char **argv, t_args *args);
 int								is_digit(char **argv);
@@ -141,5 +148,6 @@ int								init_coders(t_shared_state *state,
 long long						long_atoi(const char *str);
 void							free_heap(t_heap *heap);
 long long						get_time(void);
+void							free_all(t_shared_state *state);
 
 #endif
