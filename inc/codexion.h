@@ -6,7 +6,7 @@
 /*   By: nda-roch <nda-roch@student.42porto.com>    +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/11/26 16:51:54 by nda-roch          #+#    #+#             */
-/*   Updated: 2026/12/04 16:04:58 by nda-roch         ###   ########.fr       */
+/*   Updated: 2026/12/09 10:35:33 by nda-roch         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -18,6 +18,7 @@
 # include <stdio.h>
 # include <stdlib.h>
 # include <string.h>
+# include <unistd.h>
 
 typedef enum scheduler_ops
 {
@@ -79,6 +80,9 @@ struct							s_coder
 	long long					last_compile_start;
 	int							compile_count;
 	long long					time_to_burnout;
+	long long					time_to_compile;
+	long long					time_to_debug;
+	long long					time_to_refactor;
 	t_shared_state				*state;
 };
 

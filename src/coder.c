@@ -6,7 +6,7 @@
 /*   By: nda-roch <nda-roch@student.42porto.com>    +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/12/04 14:57:37 by nda-roch          #+#    #+#             */
-/*   Updated: 2026/12/04 17:21:57 by nda-roch         ###   ########.fr       */
+/*   Updated: 2026/12/09 11:49:37 by nda-roch         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -41,12 +41,21 @@ int	take(t_coder *coder)
 	return (0);
 }
 
-void	compile(void)
+void	compile(t_coder *coder)
 {
+	pthread_mutex_lock(&coder->state->state_mutex);
+	coder->last_compile_start = get_time();
+	coder->compile_count += 1;
+	pthread_mutex_unlock(&coder->state->state_mutex);
+	usleep(coder->time_to_compile * 1000);
+	release_dongle(coder->left_d);
+	release_dongle(coder->right_d);
 }
 
-void	debug_and_refactor(void)
+void	debug_and_refactor(t_coder *coder)
 {
+	usleep(coder->time_to_debug * 1000);
+	usleep(coder->time_to_refactor * 1000);
 }
 
 int	is_running(t_shared_state *state)
@@ -59,6 +68,17 @@ int	is_running(t_shared_state *state)
 	return (running);
 }
 
-void	thread(void)
+void	*thread(void *arg)
 {
+	t_coder	*coder;
+
+	coder = (t_coder *)arg;
+	while (is_running(coder->state))
+	{
+		if (take(coder) != 0)
+			return (NULL);
+		compile(coder);
+		debug_and_refactor(coder);
+	}
+	return (NULL);
 }

@@ -6,7 +6,7 @@
 /*   By: nda-roch <nda-roch@student.42porto.com>    +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/12/03 14:54:07 by nda-roch          #+#    #+#             */
-/*   Updated: 2026/12/04 16:05:29 by nda-roch         ###   ########.fr       */
+/*   Updated: 2026/12/09 10:35:00 by nda-roch         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -79,6 +79,9 @@ int	init_coders(t_shared_state *state, t_args *args)
 		state->coders[i].compile_count = 0;
 		state->coders[i].last_compile_start = state->start_time;
 		state->coders[i].time_to_burnout = args->time_to_burnout;
+		state->coders[i].time_to_compile = args->time_to_compile;
+		state->coders[i].time_to_debug = args->time_to_debug;
+		state->coders[i].time_to_refactor = args->time_to_refactor;
 		state->coders[i].left_d = &state->dongles[i];
 		state->coders[i].right_d = &state->dongles[(i + 1) % state->n_coders];
 		state->coders[i].state = state;
