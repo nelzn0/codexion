@@ -25,7 +25,7 @@ Run it like this:
 
 All times are in milliseconds. The scheduler is `fifo` or `edf`. All eight arguments are required.
 
-Bad input is rejected with an error message and exit code 1. That covers negative numbers, non-integers, values that are too big, and a scheduler that isn't fifo or edf. `number_of_coders`, `time_to_burnout` and `number_of_compiles_required` must be at least 1. Zero is fine for the compile, debug, refactor and cooldown times.
+Bad input is rejected with an error message and exit code 1. That covers negative numbers, non-integers, values that are too big, and a scheduler that isn't fifo or edf. Zero is allowed for every numeric field. With zero coders the sim prints nothing and exits. A zero `number_of_compiles_required` stops the sim right away, and a zero `time_to_burnout` makes every coder burn out at once.
 
 Some examples:
 

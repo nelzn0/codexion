@@ -6,7 +6,7 @@
 /*   By: nda-roch <nda-roch@student.42porto.com>    +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/11/26 16:49:20 by nda-roch          #+#    #+#             */
-/*   Updated: 2026/11/27 12:52:10 by nda-roch         ###   ########.fr       */
+/*   Updated: 2026/12/11 16:01:18 by nda-roch         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -70,17 +70,6 @@ int	scheduler_field(char *str, t_scheduler *field, char *error_msg)
 	}
 }
 
-int	zero_field(long long value, char *error_msg)
-{
-	if (value == 0)
-	{
-		fprintf(stderr, "Error: %s is %lld \n", error_msg, value);
-		return (1);
-	}
-	else
-		return (0);
-}
-
 int	write_into_fields(char **argv, t_args *args)
 {
 	int	errors;
@@ -89,21 +78,14 @@ int	write_into_fields(char **argv, t_args *args)
 	errors = 0;
 	status = int_field(argv[1], &args->number_of_coders, "number_of_coders");
 	errors += status;
-	if (status == 0)
-		errors += zero_field(args->number_of_coders, "number_of_coders");
 	status = long_field(argv[2], &args->time_to_burnout, "time_to_burnout");
 	errors += status;
-	if (status == 0)
-		errors += zero_field(args->time_to_burnout, "time_to_burnout");
 	errors += long_field(argv[3], &args->time_to_compile, "time_to_compile");
 	errors += long_field(argv[4], &args->time_to_debug, "time_to_debug");
 	errors += long_field(argv[5], &args->time_to_refactor, "time_to_refactor");
 	status = int_field(argv[6], &args->number_of_compiles_required,
 			"number_of_compiles_required");
 	errors += status;
-	if (status == 0)
-		errors += zero_field(args->number_of_compiles_required,
-				"number_of_compiles_required");
 	errors += long_field(argv[7], &args->dongle_cooldown, "dongle_cooldown");
 	errors += scheduler_field(argv[8], &args->scheduler, "scheduler");
 	return (errors);
