@@ -6,7 +6,7 @@
 /*   By: nda-roch <nda-roch@student.42porto.com>    +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/12/11 12:17:31 by nda-roch          #+#    #+#             */
-/*   Updated: 2026/12/11 17:17:04 by nda-roch         ###   ########.fr       */
+/*   Updated: 2026/12/11 17:46:17 by nda-roch         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -24,17 +24,22 @@ void	print_log(t_shared_state *state, int id, char *msg)
 
 int	get_id(t_shared_state *state)
 {
-	int	i;
-	int	id;
+	int			i;
+	int			id;
+	long long	deadline;
+	long long	earliest;
 
 	i = 0;
 	id = 0;
+	earliest = 0;
 	while (i < state->n_coders)
 	{
-		if (is_burnout(&state->coders[i]))
+		deadline = state->coders[i].last_compile_start
+			+ state->coders[i].time_to_burnout;
+		if (is_burnout(&state->coders[i]) && (id == 0 || deadline < earliest))
 		{
 			id = state->coders[i].id;
-			break ;
+			earliest = deadline;
 		}
 		i++;
 	}
