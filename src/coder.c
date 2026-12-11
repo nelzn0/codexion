@@ -6,7 +6,7 @@
 /*   By: nda-roch <nda-roch@student.42porto.com>    +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/12/04 14:57:37 by nda-roch          #+#    #+#             */
-/*   Updated: 2026/12/11 14:42:00 by nda-roch         ###   ########.fr       */
+/*   Updated: 2026/12/11 17:17:01 by nda-roch         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -41,7 +41,7 @@ void	compile(t_coder *coder)
 		coder->compile_count += 1;
 		print_log(coder->state, coder->id, "is compiling");
 		pthread_mutex_unlock(&coder->state->state_mutex);
-		usleep(coder->time_to_compile * 1000);
+		usleep(coder->time_to_compile * US_PER_MS);
 	}
 	else
 	{
@@ -59,7 +59,7 @@ void	debug_and_refactor(t_coder *coder)
 	{
 		print_log(coder->state, coder->id, "is debugging");
 		pthread_mutex_unlock(&coder->state->state_mutex);
-		usleep(coder->time_to_debug * 1000);
+		usleep(coder->time_to_debug * US_PER_MS);
 	}
 	else
 	{
@@ -71,7 +71,7 @@ void	debug_and_refactor(t_coder *coder)
 	{
 		print_log(coder->state, coder->id, "is refactoring");
 		pthread_mutex_unlock(&coder->state->state_mutex);
-		usleep(coder->time_to_refactor * 1000);
+		usleep(coder->time_to_refactor * US_PER_MS);
 	}
 	else
 	{

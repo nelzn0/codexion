@@ -6,7 +6,7 @@
 /*   By: nda-roch <nda-roch@student.42porto.com>    +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/12/09 14:46:01 by nda-roch          #+#    #+#             */
-/*   Updated: 2026/12/11 15:42:19 by nda-roch         ###   ########.fr       */
+/*   Updated: 2026/12/11 17:17:05 by nda-roch         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -101,7 +101,7 @@ void	*run_sim(void *arg)
 			break ;
 		}
 		pthread_mutex_unlock(&state->state_mutex);
-		usleep(1000);
+		usleep(ONE_MS);
 	}
 	return (NULL);
 }

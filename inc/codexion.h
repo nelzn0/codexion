@@ -6,7 +6,7 @@
 /*   By: nda-roch <nda-roch@student.42porto.com>    +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/11/26 16:51:54 by nda-roch          #+#    #+#             */
-/*   Updated: 2026/12/11 17:02:44 by nda-roch         ###   ########.fr       */
+/*   Updated: 2026/12/11 17:17:00 by nda-roch         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -18,7 +18,17 @@
 # include <stdio.h>
 # include <stdlib.h>
 # include <string.h>
+# include <time.h>
 # include <unistd.h>
+
+# define MS_PER_SEC 1000
+# define US_PER_MS 1000
+# define NS_PER_MS 1000000
+# define ONE_MS 1000
+
+# define ARG_COUNT 9
+# define LAST_NUMERIC_ARG 7
+# define MAX_LLONG_DIGITS 19
 
 typedef enum scheduler_ops
 {

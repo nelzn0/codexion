@@ -6,7 +6,7 @@
 /*   By: nda-roch <nda-roch@student.42porto.com>    +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/11/25 11:12:05 by nda-roch          #+#    #+#             */
-/*   Updated: 2026/12/11 12:37:15 by nda-roch         ###   ########.fr       */
+/*   Updated: 2026/12/11 17:17:06 by nda-roch         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -48,7 +48,7 @@ long long	get_time(void)
 	struct timespec	now;
 
 	clock_gettime(CLOCK_MONOTONIC, &now);
-	return ((now.tv_sec * 1000) + (now.tv_nsec / 1000000));
+	return ((now.tv_sec * MS_PER_SEC) + (now.tv_nsec / NS_PER_MS));
 }
 
 void	free_all(t_shared_state *state)

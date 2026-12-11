@@ -6,7 +6,7 @@
 /*   By: nda-roch <nda-roch@student.42porto.com>    +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/12/03 14:54:07 by nda-roch          #+#    #+#             */
-/*   Updated: 2026/12/11 15:25:55 by nda-roch         ###   ########.fr       */
+/*   Updated: 2026/12/11 17:17:03 by nda-roch         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -50,7 +50,6 @@ int	init_dongles(t_shared_state *state, t_args *args)
 		return (1);
 	while (i < state->n_coders)
 	{
-		state->dongles[i].id = i + 1;
 		state->dongles[i].is_held = 0;
 		state->dongles[i].is_sim_stop = 0;
 		state->dongles[i].time_to_free = 0;

@@ -6,7 +6,7 @@
 /*   By: nda-roch <nda-roch@student.42porto.com>    +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/12/04 11:31:31 by nda-roch          #+#    #+#             */
-/*   Updated: 2026/12/11 15:37:40 by nda-roch         ###   ########.fr       */
+/*   Updated: 2026/12/11 17:17:02 by nda-roch         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -63,8 +63,8 @@ void	wait_for_dongle(t_dongle *dongle, t_coder *coder)
 {
 	struct timespec	deadline;
 
-	deadline.tv_sec = dongle->time_to_free / 1000;
-	deadline.tv_nsec = (dongle->time_to_free % 1000) * 1000000;
+	deadline.tv_sec = dongle->time_to_free / MS_PER_SEC;
+	deadline.tv_nsec = (dongle->time_to_free % MS_PER_SEC) * NS_PER_MS;
 	if (dongle->is_held == 1)
 	{
 		pthread_cond_wait(&dongle->coders_waiting, &dongle->mutex);
