@@ -6,7 +6,7 @@
 /*   By: nda-roch <nda-roch@student.42porto.com>    +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/12/04 11:31:31 by nda-roch          #+#    #+#             */
-/*   Updated: 2026/12/04 15:42:05 by nda-roch         ###   ########.fr       */
+/*   Updated: 2026/12/11 15:37:40 by nda-roch         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -42,8 +42,8 @@ void	release_dongle(t_dongle *dongle)
 	pthread_mutex_lock(&dongle->mutex);
 	dongle->is_held = 0;
 	dongle->time_to_free = get_time() + dongle->dongle_cooldown;
-	pthread_mutex_unlock(&dongle->mutex);
 	pthread_cond_broadcast(&dongle->coders_waiting);
+	pthread_mutex_unlock(&dongle->mutex);
 }
 
 int	dongle_ready(t_dongle *dongle, t_coder *coder)

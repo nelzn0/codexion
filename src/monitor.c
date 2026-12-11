@@ -6,7 +6,7 @@
 /*   By: nda-roch <nda-roch@student.42porto.com>    +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/12/09 14:46:01 by nda-roch          #+#    #+#             */
-/*   Updated: 2026/12/11 13:35:26 by nda-roch         ###   ########.fr       */
+/*   Updated: 2026/12/11 15:42:19 by nda-roch         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -75,8 +75,8 @@ void	sim_stop(t_shared_state *state)
 	{
 		pthread_mutex_lock(&state->dongles[i].mutex);
 		state->dongles[i].is_sim_stop = 1;
-		pthread_mutex_unlock(&state->dongles[i].mutex);
 		pthread_cond_broadcast(&state->dongles[i].coders_waiting);
+		pthread_mutex_unlock(&state->dongles[i].mutex);
 		i++;
 	}
 }
