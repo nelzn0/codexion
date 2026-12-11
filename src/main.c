@@ -6,7 +6,7 @@
 /*   By: nda-roch <nda-roch@student.42porto.com>    +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/11/17 15:31:44 by nda-roch          #+#    #+#             */
-/*   Updated: 2026/12/09 16:02:06 by nda-roch         ###   ########.fr       */
+/*   Updated: 2026/12/11 14:44:21 by nda-roch         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -19,6 +19,7 @@ int	main(int argc, char **argv)
 	t_args			args;
 	t_shared_state	state;
 	pthread_t		*thread;
+	pthread_t		monitor;
 
 	i = 0;
 	is_parsed = parser(argc, argv, &args);
@@ -40,6 +41,7 @@ int	main(int argc, char **argv)
 			return (1);
 		state.number_of_compiles_required = args.number_of_compiles_required;
 		state.sim_running = 1;
+		pthread_create(&monitor, NULL, run_sim, &state);
 		while (i < (args.number_of_coders))
 		{
 			pthread_create(&thread[i], NULL, start_thread, &state.coders[i]);
@@ -51,6 +53,7 @@ int	main(int argc, char **argv)
 			pthread_join(thread[i], NULL);
 			i++;
 		}
+		pthread_join(monitor, NULL);
 		free(thread);
 		free_all(&state);
 		return (0);

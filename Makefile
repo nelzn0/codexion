@@ -6,7 +6,7 @@
 #    By: nda-roch <nda-roch@student.42porto.com>    +#+  +:+       +#+         #
 #                                                 +#+#+#+#+#+   +#+            #
 #    Created: 2026/12/04 10:52:39 by nda-roch          #+#    #+#              #
-#    Updated: 2026/12/04 11:27:01 by nda-roch         ###   ########.fr        #
+#    Updated: 2026/12/11 14:44:16 by nda-roch         ###   ########.fr        #
 #                                                                              #
 # **************************************************************************** #
 
@@ -21,6 +21,7 @@ CFLAGS = -Wall -Wextra -Werror -pthread -I$(INCS)
 # Sources and objects
 
 SRCS = src/coder.c \
+						src/coder_utils.c \
 						src/dongle.c \
 						src/heap.c \
 						src/heap_utils.c \

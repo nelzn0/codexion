@@ -6,7 +6,7 @@
 /*   By: nda-roch <nda-roch@student.42porto.com>    +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/12/04 14:57:37 by nda-roch          #+#    #+#             */
-/*   Updated: 2026/12/09 13:55:45 by nda-roch         ###   ########.fr       */
+/*   Updated: 2026/12/11 14:42:00 by nda-roch         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -14,26 +14,17 @@
 
 int	take(t_coder *coder)
 {
-	int			first_dongle;
-	int			second_dongle;
 	t_dongle	*first;
 	t_dongle	*second;
 
-	if (coder->id % 2 == 0)
-	{
-		first = coder->left_d;
+	first = get_first_dongle(coder);
+	if (first == coder->left_d)
 		second = coder->right_d;
-	}
 	else
-	{
-		first = coder->right_d;
 		second = coder->left_d;
-	}
-	first_dongle = take_dongle(first, coder);
-	if (first_dongle == 1)
+	if (take_and_log(coder, first))
 		return (1);
-	second_dongle = take_dongle(second, coder);
-	if (second_dongle == 1)
+	if (take_and_log(coder, second))
 	{
 		release_dongle(first);
 		return (1);
@@ -44,18 +35,49 @@ int	take(t_coder *coder)
 void	compile(t_coder *coder)
 {
 	pthread_mutex_lock(&coder->state->state_mutex);
-	coder->last_compile_start = get_time();
-	coder->compile_count += 1;
-	pthread_mutex_unlock(&coder->state->state_mutex);
-	usleep(coder->time_to_compile * 1000);
+	if (coder->state->sim_running == 1)
+	{
+		coder->last_compile_start = get_time();
+		coder->compile_count += 1;
+		print_log(coder->state, coder->id, "is compiling");
+		pthread_mutex_unlock(&coder->state->state_mutex);
+		usleep(coder->time_to_compile * 1000);
+	}
+	else
+	{
+		pthread_mutex_unlock(&coder->state->state_mutex);
+		return ;
+	}
 	release_dongle(coder->left_d);
 	release_dongle(coder->right_d);
 }
 
 void	debug_and_refactor(t_coder *coder)
 {
-	usleep(coder->time_to_debug * 1000);
-	usleep(coder->time_to_refactor * 1000);
+	pthread_mutex_lock(&coder->state->state_mutex);
+	if (coder->state->sim_running == 1)
+	{
+		print_log(coder->state, coder->id, "is debugging");
+		pthread_mutex_unlock(&coder->state->state_mutex);
+		usleep(coder->time_to_debug * 1000);
+	}
+	else
+	{
+		pthread_mutex_unlock(&coder->state->state_mutex);
+		return ;
+	}
+	pthread_mutex_lock(&coder->state->state_mutex);
+	if (coder->state->sim_running == 1)
+	{
+		print_log(coder->state, coder->id, "is refactoring");
+		pthread_mutex_unlock(&coder->state->state_mutex);
+		usleep(coder->time_to_refactor * 1000);
+	}
+	else
+	{
+		pthread_mutex_unlock(&coder->state->state_mutex);
+		return ;
+	}
 }
 
 int	is_running(t_shared_state *state)

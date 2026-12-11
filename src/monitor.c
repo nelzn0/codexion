@@ -6,7 +6,7 @@
 /*   By: nda-roch <nda-roch@student.42porto.com>    +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/12/09 14:46:01 by nda-roch          #+#    #+#             */
-/*   Updated: 2026/12/11 12:05:08 by nda-roch         ###   ########.fr       */
+/*   Updated: 2026/12/11 13:35:26 by nda-roch         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -84,15 +84,20 @@ void	sim_stop(t_shared_state *state)
 void	*run_sim(void *arg)
 {
 	t_shared_state	*state;
+	int				id;
 
+	id = 0;
 	state = (t_shared_state *)arg;
 	while (state->sim_running == 1)
 	{
 		pthread_mutex_lock(&state->state_mutex);
 		if (is_compiled_or_burnout(state))
 		{
+			id = get_id(state);
 			pthread_mutex_unlock(&state->state_mutex);
 			sim_stop(state);
+			if (id > 0)
+				print_log(state, id, "burned out");
 			break ;
 		}
 		pthread_mutex_unlock(&state->state_mutex);

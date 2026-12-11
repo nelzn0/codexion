@@ -6,7 +6,7 @@
 /*   By: nda-roch <nda-roch@student.42porto.com>    +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/11/26 16:51:54 by nda-roch          #+#    #+#             */
-/*   Updated: 2026/12/11 12:05:05 by nda-roch         ###   ########.fr       */
+/*   Updated: 2026/12/11 14:44:18 by nda-roch         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -113,6 +113,10 @@ void							debug_and_refactor(t_coder *coder);
 int								is_running(t_shared_state *state);
 void							*start_thread(void *arg);
 
+/* coder utils */
+int								print_take(t_coder *coder);
+int								take_and_log(t_coder *coder, t_dongle *dongle);
+
 /* parser  */
 int								parser(int argc, char **argv, t_args *args);
 int								is_digit(char **argv);
@@ -146,12 +150,19 @@ int								init_coders(t_shared_state *state,
 									t_args *args);
 
 /* monitor */
+int								is_burnout(t_coder *coder);
 void							*run_sim(void *arg);
+
+/* log */
+void							print_log(t_shared_state *state, int id,
+									char *msg);
+int								get_id(t_shared_state *state);
 
 /* utils  */
 long long						long_atoi(const char *str);
 void							free_heap(t_heap *heap);
 long long						get_time(void);
 void							free_all(t_shared_state *state);
+t_dongle						*get_first_dongle(t_coder *coder);
 
 #endif

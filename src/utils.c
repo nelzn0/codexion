@@ -6,7 +6,7 @@
 /*   By: nda-roch <nda-roch@student.42porto.com>    +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/11/25 11:12:05 by nda-roch          #+#    #+#             */
-/*   Updated: 2026/12/09 14:49:26 by nda-roch         ###   ########.fr       */
+/*   Updated: 2026/12/11 12:37:15 by nda-roch         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -67,4 +67,15 @@ void	free_all(t_shared_state *state)
 	}
 	free(state->dongles);
 	free(state->coders);
+}
+
+t_dongle	*get_first_dongle(t_coder *coder)
+{
+	t_dongle	*first;
+
+	if (coder->id % 2 == 0)
+		first = coder->left_d;
+	else
+		first = coder->right_d;
+	return (first);
 }
