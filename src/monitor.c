@@ -6,7 +6,7 @@
 /*   By: nda-roch <nda-roch@student.42porto.com>    +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/12/09 14:46:01 by nda-roch          #+#    #+#             */
-/*   Updated: 2026/12/11 17:17:05 by nda-roch         ###   ########.fr       */
+/*   Updated: 2026/12/11 17:29:54 by nda-roch         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -88,7 +88,7 @@ void	*run_sim(void *arg)
 
 	id = 0;
 	state = (t_shared_state *)arg;
-	while (state->sim_running == 1)
+	while (is_running(state))
 	{
 		pthread_mutex_lock(&state->state_mutex);
 		if (is_compiled_or_burnout(state))
