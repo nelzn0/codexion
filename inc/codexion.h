@@ -6,7 +6,7 @@
 /*   By: nda-roch <nda-roch@student.42porto.com>    +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/11/26 16:51:54 by nda-roch          #+#    #+#             */
-/*   Updated: 2026/12/11 15:21:56 by nda-roch         ###   ########.fr       */
+/*   Updated: 2026/12/11 17:02:44 by nda-roch         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -61,7 +61,6 @@ struct							s_heap
 
 struct							s_dongle
 {
-	int							id;
 	int							is_held;
 	int							is_sim_stop;
 	long long					time_to_free;
