@@ -6,7 +6,7 @@
 /*   By: nda-roch <nda-roch@student.42porto.com>    +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/12/03 14:54:07 by nda-roch          #+#    #+#             */
-/*   Updated: 2026/12/09 10:35:00 by nda-roch         ###   ########.fr       */
+/*   Updated: 2026/12/11 15:21:46 by nda-roch         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -87,5 +87,16 @@ int	init_coders(t_shared_state *state, t_args *args)
 		state->coders[i].state = state;
 		i++;
 	}
+	return (0);
+}
+
+int	init_all(t_shared_state *state, t_args *args)
+{
+	if (init_dongles(state, args) != 0)
+		return (1);
+	if (init_mutexes(state) != 0)
+		return (1);
+	if (init_coders(state, args) != 0)
+		return (1);
 	return (0);
 }

@@ -6,7 +6,7 @@
 /*   By: nda-roch <nda-roch@student.42porto.com>    +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/11/26 16:51:54 by nda-roch          #+#    #+#             */
-/*   Updated: 2026/12/11 14:44:18 by nda-roch         ###   ########.fr       */
+/*   Updated: 2026/12/11 15:21:56 by nda-roch         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -148,9 +148,11 @@ int								init_dongles(t_shared_state *state,
 									t_args *args);
 int								init_coders(t_shared_state *state,
 									t_args *args);
+int								init_all(t_shared_state *state, t_args *args);
 
 /* monitor */
 int								is_burnout(t_coder *coder);
+void							sim_stop(t_shared_state *state);
 void							*run_sim(void *arg);
 
 /* log */
