@@ -6,7 +6,7 @@
 /*   By: nda-roch <nda-roch@student.42porto.com>    +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/11/26 16:51:54 by nda-roch          #+#    #+#             */
-/*   Updated: 2026/12/09 15:57:29 by nda-roch         ###   ########.fr       */
+/*   Updated: 2026/12/11 12:05:05 by nda-roch         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -144,6 +144,9 @@ int								init_dongles(t_shared_state *state,
 									t_args *args);
 int								init_coders(t_shared_state *state,
 									t_args *args);
+
+/* monitor */
+void							*run_sim(void *arg);
 
 /* utils  */
 long long						long_atoi(const char *str);
